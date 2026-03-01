@@ -163,16 +163,30 @@ function generateCaption(){
   const tone = $("capTone")?.value || "sweet";
   const topic = clean($("capTopic")?.value);
 
-  const base = pick(CAPTIONS[cat][tone]);
-  if(!topic) return base;
+  const baseList = CAPTIONS[cat][tone] || [];
+  let results = [];
 
-  const addons = [
-    `— আজকের vibe: ${topic} ✨`,
-    ` | ${topic} mood on 💚`,
-    ` (${topic})`,
-    ` — ${topic} এর সাথে দিনটা সুন্দর।`
-  ];
-  return base + pick(addons);
+  for(let i=0; i<20; i++){
+    let base = pick(baseList);
+
+    if(topic){
+      const addons = [
+        `— ${topic} vibe ✨`,
+        `| ${topic} mood 💚`,
+        `(${topic})`,
+        `— ${topic} moments 🌿`,
+        `#${topic.replace(/\s+/g,"")}`
+      ];
+      base = base + " " + pick(addons);
+    }
+
+    results.push(base);
+  }
+
+  // remove duplicates
+  results = [...new Set(results)];
+
+  return results.join("\n\n");
 }
 
 $("genCaption")?.addEventListener("click", () => $("captionOut").value = generateCaption());
