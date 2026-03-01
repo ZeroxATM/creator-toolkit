@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>Creator Toolkit</title>
+
+  <!-- Tab icon -->
+  <link rel="icon" type="image/png" href="./icon-512.png">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <img src="./icon-512.png" alt="Creator Toolkit" />
+      </div>
+      <div>
+        <div class="title">Creator Toolkit</div>
+        <div class="subtitle">Caption • Bio • Hashtag • Music</div>
+      </div>
+    </div>
+    <button id="installBtn" class="btn ghost hidden">Install</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="Tools">
+        <button class="tab active" data-tab="caption" role="tab">Caption</button>
+        <button class="tab" data-tab="bio" role="tab">Bio</button>
+        <button class="tab" data-tab="hashtag" role="tab">Hashtag</button>
+        <button class="tab" data-tab="music" role="tab">Music</button>
+      </div>
+
+      <!-- CAPTION -->
+      <div class="panel" id="panel-caption">
+        <div class="grid">
+          <label class="field">
+            <span>Category</span>
+            <select id="capCategory">
+              <option value="love">Love</option>
+              <option value="islamic">Islamic</option>
+              <option value="funny">Funny</option>
+              <option value="business">Business</option>
+              <option value="travel">Travel</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Tone</span>
+            <select id="capTone">
+              <option value="sweet">Sweet</option>
+              <option value="bold">Bold</option>
+              <option value="minimal">Minimal</option>
+              <option value="deep">Deep</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Topic (optional)</span>
+            <input id="capTopic" type="text" placeholder="e.g. new vlog, coffee, wife, success" />
+          </label>
+        </div>
+
+        <!-- AI custom prompt -->
+        <label class="field" style="margin-top:12px;">
+          <span>AI Custom Prompt</span>
+          <input id="aiPrompt" type="text" placeholder="যেমন: Romantic, short, emojis, deep vibe, Bangla" />
+        </label>
+
+        <div class="actions">
+          <button id="genCaption" class="btn primary">Generate</button>
+          <button id="copyCaption" class="btn">Copy</button>
+          <button id="shuffleCaption" class="btn ghost">Shuffle</button>
+
+          <!-- AI button (needs app.js + backend/worker) -->
+          <button id="genCaptionAI" class="btn primary">Generate (AI)</button>
+        </div>
+
+        <label class="field">
+          <span>Result</span>
+          <textarea id="captionOut" rows="5" placeholder="Your caption will appear here..."></textarea>
+        </label>
+
+        <div class="hint">
+          Tip: Topic লিখলে caption আরও personal হবে | AI Prompt দিয়ে নিজের মতো করে বানাতে পারবে।
+        </div>
+      </div>
+
+      <!-- BIO -->
+      <div class="panel hidden" id="panel-bio">
+        <div class="grid">
+          <label class="field">
+            <span>Style</span>
+            <select id="bioStyle">
+              <option value="clean">Clean</option>
+              <option value="aesthetic">Aesthetic</option>
+              <option value="islamic">Islamic</option>
+              <option value="creator">Creator</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Name/Brand</span>
+            <input id="bioName" type="text" placeholder="e.g. Sheikh Abu Yasin Shawon" />
+          </label>
+
+          <label class="field">
+            <span>Niche</span>
+            <input id="bioNiche" type="text" placeholder="e.g. Islamic | Gaming | Vlogs | Cooking" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="genBio" class="btn primary">Generate</button>
+          <button id="copyBio" class="btn">Copy</button>
+          <button id="shuffleBio" class="btn ghost">Shuffle</button>
+        </div>
+
+        <label class="field">
+          <span>Result</span>
+          <textarea id="bioOut" rows="5" placeholder="Your bio will appear here..."></textarea>
+        </label>
+
+        <div class="hint">
+          Tip: Name না দিলেও generate হবে—কিন্তু দিলে bio আরও strong দেখাবে।
+        </div>
+      </div>
+
+      <!-- HASHTAG -->
+      <div class="panel hidden" id="panel-hashtag">
+        <div class="grid">
+          <label class="field">
+            <span>Platform</span>
+            <select id="tagPlatform">
+              <option value="fb">Facebook</option>
+              <option value="ig">Instagram</option>
+              <option value="yt">YouTube</option>
+              <option value="tt">TikTok</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Keyword</span>
+            <input id="tagKeyword" type="text" placeholder="e.g. islamic, vlog, cooking, love" />
+          </label>
+
+          <label class="field">
+            <span>Count</span>
+            <select id="tagCount">
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="genTags" class="btn primary">Generate</button>
+          <button id="copyTags" class="btn">Copy</button>
+          <button id="shuffleTags" class="btn ghost">Shuffle</button>
+        </div>
+
+        <label class="field">
+          <span>Result</span>
+          <textarea id="tagsOut" rows="5" placeholder="#hashtags will appear here..."></textarea>
+        </label>
+
+        <div class="hint">
+          Tip: Keyword না দিলে default mix hashtags দিবে।
+        </div>
+      </div>
+
+      <!-- MUSIC (copyright-free) -->
+      <div class="panel hidden" id="panel-music">
+        <div class="grid">
+          <label class="field">
+            <span>Search (copyright-free)</span>
+            <input id="musicQuery" type="text" placeholder="e.g. lofi, chill, cinematic, nasheed" />
+          </label>
+
+          <label class="field">
+            <span>Source</span>
+            <select id="musicSource">
+              <option value="jamendo">Jamendo (royalty-free)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Limit</span>
+            <select id="musicLimit">
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="searchMusic" class="btn primary">Search</button>
+          <button id="clearMusic" class="btn ghost">Clear</button>
+        </div>
+
+        <div id="musicResults" class="musicResults"></div>
+
+        <div class="hint">
+          Note: এখানে শুধু copyright-free/royalty-free ট্র্যাক দেখাবে। Download button থাকবে যদি legal download URL পাওয়া যায়।
+        </div>
+      </div>
+    </section>
+
+    <section class="footer card">
+      <div class="row">
+        <span class="small">Made with ❤️ — works offline after first load.</span>
+        <button id="shareBtn" class="btn ghost">Share</button>
+      </div>
+      <div id="toast" class="toast hidden" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
